@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thỏ Trắng và Mê Cung Rừng Xanh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #1a202c;
+        color: #e2e8f0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      .maze-tile {
+        transition: transform 0.2s ease-in-out, background-color 0.3s;
+      }
+
+      @keyframes door-flash {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); filter: brightness(1); }
+        50% { box-shadow: 0 0 20px 10px rgba(250, 204, 21, 0.8); filter: brightness(1.5); border-color: #facc15; }
+      }
+      .animate-door-flash {
+        animation: door-flash 1s ease-in-out infinite;
+        z-index: 5; /* Ensure it glows above neighbors */
+        position: relative;
+      }
+      
+      @keyframes hammer-smash {
+        0% { transform:  translate(10px, -20px) rotate(45deg); opacity: 0; }
+        20% { transform: translate(10px, -20px) rotate(45deg); opacity: 1; }
+        50% { transform: translate(0, 0) rotate(-45deg); }
+        100% { transform: translate(0, 0) rotate(-45deg); opacity: 0; }
+      }
+      .animate-hammer-smash {
+        animation: hammer-smash 0.5s ease-in-out forwards;
+      }
+
+      @keyframes poof {
+        0% { transform: scale(0.5); opacity: 1; }
+        100% { transform: scale(2); opacity: 0; }
+      }
+      .animate-poof {
+        animation: poof 0.5s ease-out forwards;
+      }
+
+      @keyframes strike-preview {
+        0%, 100% { transform: translateY(-15px) rotate(15deg); }
+        50% { transform: translateY(0) rotate(-15deg); }
+      }
+      .animate-strike-preview {
+        animation: strike-preview 0.6s ease-in-out infinite;
+      }
+
+      @keyframes bounce-slight {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10%); }
+      }
+      .animate-bounce-slight {
+        animation: bounce-slight 2s infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.0.4",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "vite": "https://aistudiocdn.com/vite@^7.1.9"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
